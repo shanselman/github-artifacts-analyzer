@@ -50,18 +50,25 @@ For a [classic personal access token](https://github.com/settings/tokens/new), s
 
 #### Option A: Use GitHub CLI (Easiest)
 ```bash
+gh auth login
 export GITHUB_TOKEN=$(gh auth token)
 ```
+
+In Git Bash on Windows, use the same commands above. `gh auth login` alone does not set `GITHUB_TOKEN` for this tool.
 
 #### Option B: Manual Token
 ```bash
 export GITHUB_TOKEN="your_token_here"
 ```
 
-Or create a `.env` file:
+Or create a `.env` file in the directory where you run `github-artifacts`:
 ```
 GITHUB_TOKEN=your_token_here
 ```
+
+You can also pass a token directly with `github-artifacts analyze --token YOUR_TOKEN` (or `-t YOUR_TOKEN`, not `-token`).
+
+The dotenv message `injecting env (0) from .env` is informational, not an authentication error. It means no variables were added from that file, which can also happen when `GITHUB_TOKEN` is already set. Normal startup suppresses this message.
 
 ## 💻 Usage
 
