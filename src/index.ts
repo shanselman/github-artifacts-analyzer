@@ -16,7 +16,7 @@ const program = new Command();
 program
   .name('github-artifacts')
   .description('Analyze GitHub repository artifacts and storage usage')
-  .version('1.0.0');
+  .version('1.0.1');
 
 program
   .command('analyze')

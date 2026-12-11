@@ -16,7 +16,7 @@ class GitHubArtifactsAnalyzer {
   constructor(token) {
     this.octokit = new Octokit({
       auth: token,
-      userAgent: 'github-artifacts-analyzer/1.0.0',
+      userAgent: 'github-artifacts-analyzer/1.0.1',
       throttle: {
         onRateLimit: (retryAfter, options, _octokit, retryCount) =>
           this.retryRateLimit('Rate limit', retryAfter, options, retryCount),

@@ -30,7 +30,7 @@ test('prints the CLI version', () => {
   const result = runCli(['--version']);
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), '1.0.0');
+  assert.equal(result.stdout.trim(), '1.0.1');
 });
 
 test('keeps startup quiet when a .env file is present', (t) => {
@@ -41,7 +41,7 @@ test('keeps startup quiet when a .env file is present', (t) => {
   const result = runCli(['--version'], { cwd });
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), '1.0.0');
+  assert.equal(result.stdout.trim(), '1.0.1');
   assert.equal(result.stderr, '');
 });
 
