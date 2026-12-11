@@ -9,7 +9,7 @@ import ora from 'ora';
 import { pathToFileURL } from 'url';
 
 // Load environment variables from .env file
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const program = new Command();
 
