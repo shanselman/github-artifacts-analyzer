@@ -1,0 +1,54 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact package version to publish
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify release version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const pkg = require('./package.json');
+          const lock = require('./package-lock.json');
+          const expected = process.env.RELEASE_VERSION;
+          if (pkg.name !== 'github-artifacts-analyzer' ||
+              !/^\d+\.\d+\.\d+$/.test(expected) ||
+              pkg.version !== expected ||
+              lock.version !== expected ||
+              lock.packages?.['']?.version !== expected) {
+            console.error('Enter the exact stable version in package.json and package-lock.json.');
+            process.exitCode = 1;
+          }
+          NODE
+      - run: npm install --global npm@11.17.0 --ignore-scripts --registry=https://registry.npmjs.org/
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm publish --ignore-scripts --provenance --access public --registry=https://registry.npmjs.org/
