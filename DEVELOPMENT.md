@@ -50,6 +50,14 @@ npm test
 The CLI tests cover direct and symlinked entry points (a directory junction on Windows),
 import-only use, and missing authentication without making GitHub API requests.
 
+## Publishing
+
+After the release version lands on `main`, run **Publish to npm** from the GitHub
+Actions tab on `main` and enter the exact version from `package.json`. The
+workflow builds and tests the package before publishing to npm. Configure the
+npm trusted publisher for GitHub Actions with workflow filename `publish.yml`,
+no environment, and permission to run `npm publish`. No npm secret is needed.
+
 ## TypeScript Development
 
 ```bash
