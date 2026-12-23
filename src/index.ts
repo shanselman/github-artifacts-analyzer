@@ -6,6 +6,7 @@ import { GitHubArtifactsAnalyzer } from './analyzer.js';
 import { ReportGenerator } from './reporter.js';
 import chalk from 'chalk';
 import ora from 'ora';
+import { existsSync, realpathSync } from 'fs';
 import { pathToFileURL } from 'url';
 
 // Load environment variables from .env file
@@ -114,7 +115,10 @@ program
     }
   });
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && (
+  import.meta.url === pathToFileURL(process.argv[1]).href ||
+  (existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href)
+)) {
   program.parse();
 }
 
