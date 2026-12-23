@@ -47,6 +47,9 @@ npm start -- --help
 npm test
 ```
 
+The CLI tests cover direct and symlinked entry points (a directory junction on Windows),
+import-only use, and missing authentication without making GitHub API requests.
+
 ## TypeScript Development
 
 ```bash
