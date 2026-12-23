@@ -30,7 +30,7 @@ test('prints the CLI version', () => {
   const result = runCli(['--version']);
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), '1.0.1');
+  assert.equal(result.stdout.trim(), '1.0.2');
 });
 
 test('prints the CLI version through a linked installation directory', (t) => {
@@ -47,7 +47,7 @@ test('prints the CLI version through a linked installation directory', (t) => {
     const result = runCli(['--version'], { entry: join(link, 'dist', 'index.js'), nodeArgs });
 
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout.trim(), '1.0.1');
+    assert.equal(result.stdout.trim(), '1.0.2');
     assert.equal(result.stderr, '');
   }
 });
@@ -85,7 +85,7 @@ test('keeps startup quiet when a .env file is present', (t) => {
   const result = runCli(['--version'], { cwd });
 
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout.trim(), '1.0.1');
+  assert.equal(result.stdout.trim(), '1.0.2');
   assert.equal(result.stderr, '');
 });
 
